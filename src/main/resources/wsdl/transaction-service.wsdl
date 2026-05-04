@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://external.service.com/transactions"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  targetNamespace="http://external.service.com/transactions"
+                  name="TransactionService">
+
+    <wsdl:types>
+        <xsd:schema targetNamespace="http://external.service.com/transactions"
+                    elementFormDefault="qualified">
+
+            <xsd:element name="GetTransactionRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="transactionId" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetTransactionResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="transactionId" type="xsd:string"/>
+                        <xsd:element name="amount"        type="xsd:decimal"/>
+                        <xsd:element name="status"        type="xsd:string"/>
+                        <xsd:element name="date"          type="xsd:dateTime"/>
+                        <xsd:element name="currency"      type="xsd:string"/>
+                        <xsd:element name="description"   type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </wsdl:types>
+
+    <wsdl:message name="GetTransactionRequestMessage">
+        <wsdl:part name="parameters" element="tns:GetTransactionRequest"/>
+    </wsdl:message>
+    <wsdl:message name="GetTransactionResponseMessage">
+        <wsdl:part name="parameters" element="tns:GetTransactionResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="TransactionPortType">
+        <wsdl:operation name="GetTransaction">
+            <wsdl:input  message="tns:GetTransactionRequestMessage"/>
+            <wsdl:output message="tns:GetTransactionResponseMessage"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="TransactionSoapBinding" type="tns:TransactionPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="GetTransaction">
+            <soap:operation soapAction="http://external.service.com/transactions/GetTransaction"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="TransactionService">
+        <wsdl:port name="TransactionPort" binding="tns:TransactionSoapBinding">
+            <soap:address location="http://localhost:8081/ws/transactions"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

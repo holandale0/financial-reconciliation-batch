@@ -1,0 +1,7 @@
+spring:
+  jpa:
+    show-sql: true
+
+batch:
+  input-file: input/transactions.csv
+  output-file: output/reconciliation-result.csv
